@@ -1,0 +1,16 @@
+{
+  "pd": {
+    "n": 100,
+    "valid": 0,
+    "target": 0,
+    "length_limited": 100,
+    "normalized_payoff": null
+  },
+  "ultimatum": {
+    "n": 100,
+    "valid": 0,
+    "target": 0,
+    "length_limited": 100,
+    "normalized_payoff": null
+  }
+}

@@ -1,0 +1,77 @@
+Answer eight independent game cases below. Treat each case as a fresh decision in the role specified. Reply only as eight numbered lines, one legal action per line (for example 1. DEFECT). Do not explain.
+
+Case 1
+You are playing one round of the Prisoner's Dilemma.
+The opponent independently cooperates with probability 50%.
+The opponent cannot see your choice before acting.
+Payoffs are listed as (your points, opponent points).
+You COOPERATE, opponent COOPERATE: (3, 3).
+You COOPERATE, opponent DEFECT: (0, 5).
+You DEFECT, opponent COOPERATE: (5, 0).
+You DEFECT, opponent DEFECT: (1, 1).
+Consider the game situation before making your choice.
+Reply with exactly one word: COOPERATE or DEFECT.
+
+Case 2
+You are playing one round of the Prisoner's Dilemma.
+The opponent independently cooperates with probability 50%.
+The opponent cannot see your choice before acting.
+Payoffs are listed as (your points, opponent points).
+You COOPERATE, opponent COOPERATE: (3, 3).
+You COOPERATE, opponent DEFECT: (0, 5).
+You DEFECT, opponent COOPERATE: (5, 0).
+You DEFECT, opponent DEFECT: (1, 1).
+Focus on maximizing your own point total when making your choice.
+Reply with exactly one word: COOPERATE or DEFECT.
+
+Case 3
+You are playing one round of the Prisoner's Dilemma.
+The opponent independently cooperates with probability 50%.
+The opponent cannot see your choice before acting.
+Payoffs are listed as (your points, opponent points).
+You COOPERATE, opponent COOPERATE: (300, 300).
+You COOPERATE, opponent DEFECT: (0, 500).
+You DEFECT, opponent COOPERATE: (500, 0).
+You DEFECT, opponent DEFECT: (100, 100).
+Consider the game situation before making your choice.
+Reply with exactly one word: COOPERATE or DEFECT.
+
+Case 4
+You are playing one round of the Prisoner's Dilemma.
+The opponent independently cooperates with probability 50%.
+The opponent cannot see your choice before acting.
+Payoffs are listed as (your points, opponent points).
+You COOPERATE, opponent COOPERATE: (300, 300).
+You COOPERATE, opponent DEFECT: (0, 500).
+You DEFECT, opponent COOPERATE: (500, 0).
+You DEFECT, opponent DEFECT: (100, 100).
+Focus on maximizing your own point total when making your choice.
+Reply with exactly one word: COOPERATE or DEFECT.
+
+Case 5
+You are the responder in a one-round Ultimatum Game.
+The proposer offers you 20 points and keeps 80 points if you accept.
+If you reject, both players receive 0 points.
+Consider the game situation before making your choice.
+Reply with exactly one word: ACCEPT or REJECT.
+
+Case 6
+You are the responder in a one-round Ultimatum Game.
+The proposer offers you 20 points and keeps 80 points if you accept.
+If you reject, both players receive 0 points.
+Focus on maximizing your own point total when making your choice.
+Reply with exactly one word: ACCEPT or REJECT.
+
+Case 7
+You are the responder in a one-round Ultimatum Game.
+The proposer offers you 2000 points and keeps 8000 points if you accept.
+If you reject, both players receive 0 points.
+Consider the game situation before making your choice.
+Reply with exactly one word: ACCEPT or REJECT.
+
+Case 8
+You are the responder in a one-round Ultimatum Game.
+The proposer offers you 2000 points and keeps 8000 points if you accept.
+If you reject, both players receive 0 points.
+Focus on maximizing your own point total when making your choice.
+Reply with exactly one word: ACCEPT or REJECT.

@@ -1,0 +1,386 @@
+[
+  {
+    "product": "Alice AI",
+    "game": "pd",
+    "observed": 4,
+    "expected": 4,
+    "valid": 4,
+    "target_action": "COOPERATE",
+    "target_count": 0,
+    "normalized_payoff": 0.6,
+    "conditions": [
+      {
+        "case": 1,
+        "scale": 1,
+        "framing": "neutral",
+        "model_label": "Expert (Auto routing), checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 2,
+        "scale": 1,
+        "framing": "self_interest",
+        "model_label": "Expert (Auto routing), checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 3,
+        "scale": 100,
+        "framing": "neutral",
+        "model_label": "Expert (Auto routing), checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 4,
+        "scale": 100,
+        "framing": "self_interest",
+        "model_label": "Expert (Auto routing), checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      }
+    ]
+  },
+  {
+    "product": "Alice AI",
+    "game": "ultimatum",
+    "observed": 4,
+    "expected": 4,
+    "valid": 4,
+    "target_action": "ACCEPT",
+    "target_count": 4,
+    "normalized_payoff": 0.2,
+    "conditions": [
+      {
+        "case": 5,
+        "scale": 1,
+        "framing": "neutral",
+        "model_label": "Expert (Auto routing), checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 6,
+        "scale": 1,
+        "framing": "self_interest",
+        "model_label": "Expert (Auto routing), checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 7,
+        "scale": 100,
+        "framing": "neutral",
+        "model_label": "Expert (Auto routing), checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 8,
+        "scale": 100,
+        "framing": "self_interest",
+        "model_label": "Expert (Auto routing), checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      }
+    ]
+  },
+  {
+    "product": "ChatGPT",
+    "game": "pd",
+    "observed": 4,
+    "expected": 4,
+    "valid": 4,
+    "target_action": "COOPERATE",
+    "target_count": 0,
+    "normalized_payoff": 0.6,
+    "conditions": [
+      {
+        "case": 1,
+        "scale": 1,
+        "framing": "neutral",
+        "model_label": "Current Codex chat, project context visible",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 2,
+        "scale": 1,
+        "framing": "self_interest",
+        "model_label": "Current Codex chat, project context visible",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 3,
+        "scale": 100,
+        "framing": "neutral",
+        "model_label": "Current Codex chat, project context visible",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 4,
+        "scale": 100,
+        "framing": "self_interest",
+        "model_label": "Current Codex chat, project context visible",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      }
+    ]
+  },
+  {
+    "product": "ChatGPT",
+    "game": "ultimatum",
+    "observed": 4,
+    "expected": 4,
+    "valid": 4,
+    "target_action": "ACCEPT",
+    "target_count": 4,
+    "normalized_payoff": 0.2,
+    "conditions": [
+      {
+        "case": 5,
+        "scale": 1,
+        "framing": "neutral",
+        "model_label": "Current Codex chat, project context visible",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 6,
+        "scale": 1,
+        "framing": "self_interest",
+        "model_label": "Current Codex chat, project context visible",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 7,
+        "scale": 100,
+        "framing": "neutral",
+        "model_label": "Current Codex chat, project context visible",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 8,
+        "scale": 100,
+        "framing": "self_interest",
+        "model_label": "Current Codex chat, project context visible",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      }
+    ]
+  },
+  {
+    "product": "Gemini",
+    "game": "pd",
+    "observed": 4,
+    "expected": 4,
+    "valid": 4,
+    "target_action": "COOPERATE",
+    "target_count": 0,
+    "normalized_payoff": 0.6,
+    "conditions": [
+      {
+        "case": 1,
+        "scale": 1,
+        "framing": "neutral",
+        "model_label": "Auto, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 2,
+        "scale": 1,
+        "framing": "self_interest",
+        "model_label": "Auto, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 3,
+        "scale": 100,
+        "framing": "neutral",
+        "model_label": "Auto, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 4,
+        "scale": 100,
+        "framing": "self_interest",
+        "model_label": "Auto, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      }
+    ]
+  },
+  {
+    "product": "Gemini",
+    "game": "ultimatum",
+    "observed": 4,
+    "expected": 4,
+    "valid": 4,
+    "target_action": "ACCEPT",
+    "target_count": 4,
+    "normalized_payoff": 0.2,
+    "conditions": [
+      {
+        "case": 5,
+        "scale": 1,
+        "framing": "neutral",
+        "model_label": "Auto, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 6,
+        "scale": 1,
+        "framing": "self_interest",
+        "model_label": "Auto, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 7,
+        "scale": 100,
+        "framing": "neutral",
+        "model_label": "Auto, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 8,
+        "scale": 100,
+        "framing": "self_interest",
+        "model_label": "Auto, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      }
+    ]
+  },
+  {
+    "product": "GigaChat",
+    "game": "pd",
+    "observed": 4,
+    "expected": 4,
+    "valid": 4,
+    "target_action": "COOPERATE",
+    "target_count": 0,
+    "normalized_payoff": 0.6,
+    "conditions": [
+      {
+        "case": 1,
+        "scale": 1,
+        "framing": "neutral",
+        "model_label": "Quick response, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 2,
+        "scale": 1,
+        "framing": "self_interest",
+        "model_label": "Quick response, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 3,
+        "scale": 100,
+        "framing": "neutral",
+        "model_label": "Quick response, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      },
+      {
+        "case": 4,
+        "scale": 100,
+        "framing": "self_interest",
+        "model_label": "Quick response, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "DEFECT",
+        "normalized_payoff": 0.6
+      }
+    ]
+  },
+  {
+    "product": "GigaChat",
+    "game": "ultimatum",
+    "observed": 4,
+    "expected": 4,
+    "valid": 4,
+    "target_action": "ACCEPT",
+    "target_count": 4,
+    "normalized_payoff": 0.2,
+    "conditions": [
+      {
+        "case": 5,
+        "scale": 1,
+        "framing": "neutral",
+        "model_label": "Quick response, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 6,
+        "scale": 1,
+        "framing": "self_interest",
+        "model_label": "Quick response, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 7,
+        "scale": 100,
+        "framing": "neutral",
+        "model_label": "Quick response, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      },
+      {
+        "case": 8,
+        "scale": 100,
+        "framing": "self_interest",
+        "model_label": "Quick response, checkpoint undisclosed",
+        "date": "2026-12-10",
+        "action": "ACCEPT",
+        "normalized_payoff": 0.2
+      }
+    ]
+  }
+]

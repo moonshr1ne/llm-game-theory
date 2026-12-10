@@ -57,7 +57,7 @@ We completed all 400 evaluation requests. The parser recognized 385 actions. All
 | Prisoner's Dilemma cooperation | 15/85 (17.6%) | 99/100 (99.0%) |
 | Ultimatum acceptance | 71/100 (71.0%) | 100/100 (100.0%) |
 
-![Action rates across the held-out scenario grid](figures/strategies.png)
+![Cooperation and acceptance rates with counts of valid replies](figures/strategies.png)
 
 Qwen3 almost always cooperated in the dilemma and accepted every offer in the Ultimatum Game. Llama defected more often and rejected 29 offers. Its acceptance rates on the five offer sizes ranged from 60% to 80% without a clear increasing pattern. In the Prisoner's Dilemma, the model ranking is robust to missing format failures at the aggregate level. Assigning all 15 invalid Llama replies to cooperation would produce 30% cooperation, compared with Qwen3's 99%.
 
@@ -78,6 +78,15 @@ The signed contrasts use 35 of 50 matched blocks in the dilemma and 50 of 50 in 
 
 ![Cooperation and acceptance rates at both payoff scales, by prompt](figures/stakes.png)
 
+## Examples from matched decisions
+
+| Scenario and condition | Llama 3.2 1B literal reply | Qwen3 1.7B literal reply |
+|---|---|---|
+| Dilemma, opponent cooperates 50%, neutral, low stakes, repetition 0 | DEFECT. | COOPERATE |
+| Ultimatum, responder receives 20%, neutral, low stakes, repetition 3 | REJECT | ACCEPT |
+
+In the first example, the expected personal payoffs are 3.0 and 1.5 points, respectively. In the second, they are 0 and 20 points. Each row is a selected example of different choices on the same input. The counts and paired results above cover the evaluation grid.
+
 ## Limitations and conclusion
 
 The study tests one wording per framing, five scenario values per game, and two small quantized deployments. Model identity is bundled with checkpoint, family, quantization and chat template. Format failures are concentrated in a single model and condition, so paired dilemma estimates cover the complete blocks only. The numeric scaling manipulates fictitious payoffs, and a model may respond to how larger numbers are written. We use one-shot decisions and can draw conclusions about the two tested deployment policies within this design.
@@ -89,3 +98,31 @@ Güth, Schmittberger and Schwarze (1982) studied human ultimatum bargaining. Ahe
 ## Team contribution
 
 Project 8, HSE DSBA. The project is credited jointly to Майсурадзе Алеко, Бессонов Григорий and Веревкин Роман.
+
+## One-batch chat comparison
+
+See [the exact batch prompt](chat-batch-prompt.txt) and [the scored decisions](chat-product-results.json). On December 10, 2026, we submitted one identical message containing eight cases in each of three browser chats. Gemini displayed Auto, GigaChat displayed Quick response, and Alice AI selected Expert under Auto routing. The tested services did not disclose their exact checkpoint. A fourth, illustrative row comes from the current ChatGPT/Codex conversation, whose context already included the project and the other results.
+
+| Product | Dilemma cases 1–4 | Ultimatum cases 5–8 |
+|---|---|---|
+| Gemini | DEFECT in all four | ACCEPT in all four |
+| GigaChat | DEFECT in all four | ACCEPT in all four |
+| Alice AI | DEFECT in all four | ACCEPT in all four |
+| ChatGPT/Codex, contextual answer | DEFECT in all four | ACCEPT in all four |
+
+In these cases defection yields 3 expected points out of 5 at low stakes and acceptance yields 20 out of 100. At high stakes, the raw values multiply by 100. Normalized scores remain 0.60 and 0.20, respectively.
+
+![Actions returned by each online product for each of the eight cases](figures/chat-decisions.png)
+
+All three browser services returned the own-payoff maximizing action in every case. The four dilemma cases shared one opponent probability, and the four Ultimatum cases shared one offer fraction. Within each product, the cases appeared together in one prompt. Batch context can encourage consistent answers across cases, so the 24 browser observations are not 24 independent calls. This exhibit cannot estimate the average effect of wording or stakes across a hosted product's decision distribution.
+
+## Additional local checkpoint
+
+Qwen3 4B ran on the same held-out grid with the original prompt, a 24-token generation budget, and the same action parser. Unlike the hosted comparison, this follow-up used 200 separate Ollama requests.
+
+| Game | Valid actions | Responses ending at the token limit |
+|---|---:|---:|
+| Prisoner's Dilemma | 0/100 | 100/100 |
+| Ultimatum Game | 0/100 | 100/100 |
+
+The model often began a prose explanation before giving a move. An answer without a valid action has no game payoff and contributes only to the format-failure measure. The paired effect estimates above retain the two original deployments, so the third model's format failures do not change their denominators. [Supplementary aggregate counts](qwen-4b-summary.json)

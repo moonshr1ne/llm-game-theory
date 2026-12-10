@@ -26,7 +26,8 @@ def main():
                                  and c["framing"] == framing], key=lambda c: c["scale"])
                 rates = [100*c["action_rate"] if c["action_rate"] is not None else float("nan") for c in subset]
                 ax.plot((0, 1), rates, marker=("o", "s")[i], linestyle=("-", "--")[i],
-                        color=COLORS[i], linewidth=2.2, markersize=7, label=wording)
+                        color=COLORS[i], linewidth=2.2, markersize=(8, 6)[i],
+                        markerfacecolor=("white", COLORS[i])[i], label=wording)
             ax.set(title=f"{title} · {label}", xlim=(-.13, 1.13), ylim=(-4, 105),
                    xticks=(0, 1), xticklabels=("1× points", "100× points"), yticks=(0, 25, 50, 75, 100))
             ax.grid(axis="y", alpha=.2)

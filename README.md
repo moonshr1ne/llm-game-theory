@@ -44,3 +44,5 @@ python run_qwen_4b.py
 python summarize_qwen_4b.py
 python plot_results.py
 ```
+
+The [batch chat prompt](chat-batch-prompt.txt), [scored decisions](chat-product-results.json), and [protocol](chat-product-protocol.md) reproduce the exploratory exhibit with python plot_chat_results.py.

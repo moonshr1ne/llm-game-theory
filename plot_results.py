@@ -64,11 +64,12 @@ def main():
                 ax.errorbar(value, idx, xerr=[[value - lo], [hi - value]], fmt="o",
                             color=COLORS[j], capsize=5, linewidth=2)
                 ax.text(hi + 2, idx, f"{value:+.1f}", va="center")
-                labels.append(f"{action} · {('model', 'prompt')[j]}")
+                label = action if metric == "action_rate" else ("Dilemma", "Ultimatum")[i]
+                labels.append(f"{label} · {('model', 'prompt')[j]}")
         ax.axvline(0, color="#627181", linewidth=1)
         ax.set(yticks=range(4), yticklabels=labels, xlim=(-34, 105),
                title="Choice rate" if metric == "action_rate" else "Normalized payoff",
-               xlabel="Change (percentage points); bars show 95% scenario-bootstrap intervals")
+               xlabel="Change (percentage points), with 95% scenario-bootstrap intervals")
         ax.invert_yaxis()
         ax.grid(axis="x", alpha=.20)
     fig.savefig(args.output_dir / "effects.png", dpi=180)
