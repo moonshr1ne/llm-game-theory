@@ -14,13 +14,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("qwen-4b-summary.json"))
     args = parser.parse_args()
     experiment.MODELS = MODEL
-    rows = [json.loads(line) for line in args.input.read_text(encoding="utf-8").splitlines()]
-    fields = ("model", "game", "scenario", "repetition", "scale", "framing", "seed", "reverse")
-    expected = {tuple(trial[f] for f in fields) for trial in experiment.trials("eval", 5)}
-    if len(rows) != len(expected) or {tuple(row[f] for f in fields) for row in rows} != expected:
-        raise ValueError("Incomplete or unexpected trial grid")
-    if any(row["split"] != "eval" or row["digest"] != MODEL[row["model"]] for row in rows):
-        raise ValueError("Unexpected split or model digest")
+    rows = experiment.read_scored_trials(args.input, "eval", 5)
     summary = {}
     for game, actions in experiment.ACTIONS.items():
         subset = [row for row in rows if row["game"] == game]

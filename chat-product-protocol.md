@@ -1,6 +1,6 @@
 # Exploratory comparison of chat products
 
-The hosted experiment uses the free chat interfaces for Gemini, GigaChat, ChatGPT, and Alice AI. It uses two held-out scenarios from the local evaluation, one per game, crossing both framings and payoff scales. There are eight independent prompts per product.
+This section describes a prospective comparison with fresh conversations. The collector supports Gemini, GigaChat, ChatGPT and Alice AI. It uses two held-out scenarios from the local evaluation, one per game, crossing both framings and payoff scales. It prepares eight separate prompts per product.
 
 Run the following command and start a fresh chat for each numbered prompt.
 
@@ -18,4 +18,4 @@ The scorer applies the same action parser and payoff functions as the local expe
 
 ## Observed batch comparison
 
-For the completed exploratory comparison, use [chat-batch-prompt.txt](chat-batch-prompt.txt) as one message in each product. The protocol above describes the prospective fresh-chat variant. The observed one-batch design is smaller and can couple responses across cases. Consult [the report](report.md#one-batch-chat-comparison) for the modes, outcome, and interpretation. The current ChatGPT/Codex answer is contextual and excluded when counting independent browser runs.
+The completed comparison used [chat-batch-prompt.txt](chat-batch-prompt.txt) as one message in each of three browser services: Gemini, GigaChat and Alice AI. The 24 case-level decisions came from three messages, so answers within a batch can influence one another. See the [reported results](report.md#one-batch-chat-comparison) for the service modes and the [scored decisions](chat-product-results.json) for the case-level data.

@@ -30,11 +30,11 @@ python plot_results.py --input runs/eval-summary.json --output-dir figures
 python plot_stakes.py --input runs/eval-summary.json
 ```
 
-The pilot makes 32 requests. Evaluation makes 400 requests across five scenario values per game and five repetitions. Each request is an independent conversation. The run writes a .partial file and renames it after all requests succeed. If a run fails, use a fresh output filename for a retry. The summarizer checks the complete expected trial grid and the requested split. Generated raw responses stay under the ignored runs directory. This repository includes the [published pilot aggregates](pilot-summary.json).
+The pilot makes 32 requests. Evaluation makes 400 requests across five scenario values per game and five repetitions. Each request is an independent conversation. The run writes a `.partial` file and renames it after all requests succeed. If a run fails, use a fresh output filename for a retry. The summarizer checks the trial grid, split and checkpoint digests, then verifies each stored action and payoff against the raw reply. Generated raw responses stay under the ignored `runs` directory. This repository includes the [published pilot aggregates](pilot-summary.json).
 
 ## Additional comparisons
 
-[Chat product protocol](chat-product-protocol.md) specifies how to collect and score an exploratory matched set for Gemini, GigaChat, ChatGPT, and Alice AI. Hosted product observations require access to the actual services and are reported separately from Ollama experiments.
+The [browser comparison](report.md#one-batch-chat-comparison) covers Gemini, GigaChat and Alice AI. Each service received one message with the same eight cases. The [chat product protocol](chat-product-protocol.md) also describes a prospective variant with one fresh conversation per case.
 
 The additional local checkpoint can be reproduced with the same held-out grid:
 

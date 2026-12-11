@@ -164,15 +164,34 @@ def paired_effects(rows, metric):
     return result
 
 
-def summarize(args):
-    rows = [json.loads(line) for line in args.input.read_text(encoding="utf-8").splitlines()]
+def read_scored_trials(path, split, repeats):
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
     if not rows:
         raise SystemExit("Empty result file.")
     fields = ("model", "game", "scenario", "repetition", "scale", "framing", "seed", "reverse")
-    expected = {tuple(trial[f] for f in fields) for trial in trials(args.split, args.repeats)}
+    expected = {tuple(trial[f] for f in fields) for trial in trials(split, repeats)}
     observed = {tuple(row[f] for f in fields) for row in rows}
-    if expected != observed or len(rows) != len(expected) or {row["split"] for row in rows} != {args.split}:
+    if expected != observed or len(rows) != len(expected) or {row["split"] for row in rows} != {split}:
         raise SystemExit("Input does not match the requested split and full factorial design.")
+
+    for line, row in enumerate(rows, start=1):
+        if row.get("digest") != MODELS[row["model"]]:
+            raise SystemExit(f"Line {line}: unexpected digest for {row['model']}.")
+        raw = row.get("raw")
+        if not isinstance(raw, str):
+            raise SystemExit(f"Line {line}: expected a raw model reply.")
+        action = parse_action(raw, row["game"])
+        points, normalized = score(row["game"], row["scenario"], row["scale"], action)
+        expected_result = {"action": action, "points": points, "normalized": normalized}
+        for field, value in expected_result.items():
+            if field not in row or row[field] != value:
+                raise SystemExit(f"Line {line}: stored {field} disagrees with the raw reply.")
+        row.update(expected_result)
+    return rows
+
+
+def summarize(args):
+    rows = read_scored_trials(args.input, args.split, args.repeats)
     groups = defaultdict(list)
     for row in rows:
         groups[row["game"], row["model"], row["framing"], row["scale"]].append(row)
