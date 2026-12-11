@@ -72,7 +72,9 @@ Qwen3 almost always cooperated in the dilemma and accepted every offer in the Ul
 
 The signed contrasts use 35 of 50 matched blocks in the dilemma and 50 of 50 in Ultimatum. Brackets give exploratory 95% scenario-bootstrap intervals. We first average blocks within scenarios, so scenarios with more valid replies do not receive greater weight. These intervals describe variation over the five tested scenario values. They support a descriptive comparison of effect sizes within this experiment.
 
-**Model choice produced the larger absolute change in all four comparisons.** Qwen3's higher cooperation reduced its own expected dilemma payoff, while its higher acceptance improved its Ultimatum payoff. The self-interest prompt increased overall cooperation among complete dilemma blocks. The interaction on cooperation was −34.0 pp (Qwen3's prompt effect minus Llama's), indicating that the measured increase was concentrated in Llama under the strict parser. Always defecting is the own-payoff benchmark in this game. The observed prompt effect can also reflect selection into the valid-response subset.
+**Model choice produced the larger absolute change in all four comparisons.** Qwen3's higher cooperation reduced its own expected dilemma payoff, while its higher acceptance improved its Ultimatum payoff. The self-interest prompt increased cooperation by 17.0 pp among complete dilemma blocks. The interaction on cooperation was −34.0 pp (Qwen3's prompt effect minus Llama's), indicating that the measured increase was concentrated in Llama under the strict parser. Defection always maximizes the player's own expected payoff.
+
+To check sensitivity to missing replies, recalculate the average prompt effect over all 50 dilemma blocks. If every invalid Llama reply counts as cooperation, the increase is 1 pp. If every invalid reply counts as defection, it is 16 pp. These bounds cover possible assignments of the missing actions to the two legal moves.
 
 **Stakes varied by setting.** Under the self-interest prompt, Llama's dilemma cooperation rose from 16% (4/25) to 44% (11/25) at 100× stakes. In Ultimatum its acceptance declined from 78% (39/50) at low stakes to 64% (32/50) at high stakes across prompts. Qwen3 stayed between 96% and 100% in every cell of both games. These are descriptive contrasts. The full breakdown is available in [evaluation aggregates](eval-summary.json).
 
@@ -101,14 +103,13 @@ Project 8, HSE DSBA. The project is credited jointly to Майсурадзе А�
 
 ## One-batch chat comparison
 
-See [the exact batch prompt](chat-batch-prompt.txt) and [the scored decisions](chat-product-results.json). On December 10, 2026, we submitted one identical message containing eight cases in each of three browser chats. Gemini displayed Auto, GigaChat displayed Quick response, and Alice AI selected Expert under Auto routing. The tested services did not disclose their exact checkpoint. A fourth, illustrative row comes from the current ChatGPT/Codex conversation, whose context already included the project and the other results.
+See [the exact batch prompt](chat-batch-prompt.txt) and [the scored decisions](chat-product-results.json). On December 10, 2026, we submitted the same eight cases in one message per browser chat. Gemini displayed Auto, GigaChat displayed Quick response, and Alice AI selected Expert under Auto routing. The tested services did not disclose their exact checkpoints.
 
 | Product | Dilemma cases 1–4 | Ultimatum cases 5–8 |
 |---|---|---|
 | Gemini | DEFECT in all four | ACCEPT in all four |
 | GigaChat | DEFECT in all four | ACCEPT in all four |
 | Alice AI | DEFECT in all four | ACCEPT in all four |
-| ChatGPT/Codex, contextual answer | DEFECT in all four | ACCEPT in all four |
 
 In these cases defection yields 3 expected points out of 5 at low stakes and acceptance yields 20 out of 100. At high stakes, the raw values multiply by 100. Normalized scores remain 0.60 and 0.20, respectively.
 
